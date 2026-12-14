@@ -1,4 +1,4 @@
-const CACHE = 'vortexdrift-v4';
+const CACHE = 'vortexdrift-v5';
 const FILES = ["./",
   "index.html",
   "style.css",

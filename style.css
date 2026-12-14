@@ -47,13 +47,13 @@ h2 { font-weight: 300; letter-spacing: .2em; font-size: 26px; color: #fff; text-
 .cards { display: flex; flex-direction: column; gap: 12px; width: min(360px, 100%); }
 .card { position: relative; text-align: left; display: flex; gap: 14px; align-items: center; padding: 14px 14px; border-radius: 14px;
   background: linear-gradient(135deg, rgba(18,50,95,.95), rgba(10,30,62,.95)); border: 1px solid var(--rc, #5ab8ff);
-  box-shadow: 0 0 16px color-mix(in srgb, var(--rc, #5ab8ff) 35%, transparent); cursor: pointer; color: #e8f4ff; font: inherit;
+  box-shadow: 0 0 12px -4px var(--rc, #5ab8ff); cursor: pointer; color: #e8f4ff; font: inherit;
   animation: cardIn .35s ease backwards; transition: transform .1s; }
 .card:active { transform: scale(.97); }
 .card:nth-child(2) { animation-delay: .07s; } .card:nth-child(3) { animation-delay: .14s; } .card:nth-child(4) { animation-delay: .21s; }
 @keyframes cardIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 .card .ico { flex: 0 0 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-size: 24px;
-  background: color-mix(in srgb, var(--rc, #5ab8ff) 22%, transparent); color: var(--rc); }
+  background: rgba(255,255,255,.09); color: var(--rc); }
 .card .t { font-weight: 700; letter-spacing: .04em; font-size: 16px; }
 .card .d { font-size: 13px; color: #b6d0ea; margin-top: 3px; }
 .card .r { font-size: 10px; letter-spacing: .2em; color: var(--rc); margin-top: 4px; font-weight: 700; }
@@ -107,8 +107,7 @@ h2 { font-weight: 300; letter-spacing: .2em; font-size: 26px; color: #fff; text-
 .pips { display: flex; gap: 4px; margin-top: 6px; }
 .pips i { width: 12px; height: 5px; border-radius: 2px; background: rgba(255,255,255,.14); display: block; }
 .pips i.on { background: var(--rc); box-shadow: 0 0 6px var(--rc); }
-.card.shiny { background: linear-gradient(135deg, color-mix(in srgb, var(--rc) 26%, #10294f), rgba(10,30,62,.96)); border-width: 2px;
-  box-shadow: 0 0 26px color-mix(in srgb, var(--rc) 60%, transparent); }
+.card.shiny { background: linear-gradient(135deg, #1d3a6b, rgba(10,30,62,.96)); border-width: 2px; box-shadow: 0 0 22px -4px var(--rc); }
 .card.shiny .ico { animation: glint 1.6s ease-in-out infinite; }
 @keyframes glint { 50% { box-shadow: 0 0 18px var(--rc); transform: scale(1.06); } }
 #upgrade h2 { font-size: 34px; color: #ffd76a; text-shadow: 0 0 22px rgba(255,215,106,.7); animation: lvIn .45s cubic-bezier(.2,1.6,.4,1); }
@@ -127,3 +126,10 @@ h2 { font-weight: 300; letter-spacing: .2em; font-size: 26px; color: #fff; text-
 .pmap i.hot { background: rgba(255,110,110,.7); }
 .pmap i.cur { background: #fff; color: #04203a; box-shadow: 0 0 12px #fff; }
 #toast { max-width: 92%; white-space: normal; text-align: center; }
+
+/* Mezclas de color para navegadores que las admiten; los anteriores (p. ej. Safari de iOS 15) usan los valores simples de arriba. */
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .card { box-shadow: 0 0 16px color-mix(in srgb, var(--rc, #5ab8ff) 35%, transparent); }
+  .card .ico { background: color-mix(in srgb, var(--rc, #5ab8ff) 22%, transparent); }
+  .card.shiny { background: linear-gradient(135deg, color-mix(in srgb, var(--rc) 26%, #10294f), rgba(10,30,62,.96)); box-shadow: 0 0 26px color-mix(in srgb, var(--rc) 60%, transparent); }
+}
