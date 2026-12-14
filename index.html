@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#071a33">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Vortex Drift</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game"></canvas>
+  <div id="safeProbe"></div>
+
+  <button id="btnPause" class="hud-btn hidden" aria-label="Pausa">❚❚</button>
+
+  <!-- MENU -->
+  <section id="menu" class="overlay menu-bg">
+    <div class="menu-top">
+      <h1 class="logo">VORTE<span>X</span> DRIFT</h1>
+      <p class="tagline">Explora cada piso. Evoluciona tu nave. Cierra la grieta.</p>
+    </div>
+    <div class="menu-bottom">
+      <button class="btn primary" data-act="play">JUGAR</button>
+      <button class="btn" data-act="hangar">HANGAR</button>
+      <button class="btn" data-act="help">CÓMO JUGAR</button>
+      <div class="meta-line"><span class="dust">✦ <b id="menuDust">0</b> polvo estelar</span><span id="menuBest"></span></div>
+      <button class="btn small ghost" data-act="mute" id="btnMuteMenu">SONIDO: SÍ</button>
+    </div>
+  </section>
+
+  <!-- SELECCIÓN DE NAVE -->
+  <section id="select" class="overlay panel-bg hidden">
+    <h2>ELIGE TU NAVE</h2>
+    <p class="sub">Cada nave cambia tu forma de jugar</p>
+    <div id="shipList" class="list ships"></div>
+    <button class="btn ghost" data-act="menu">VOLVER</button>
+  </section>
+
+  <!-- HANGAR -->
+  <section id="hangar" class="overlay panel-bg hidden">
+    <h2>HANGAR</h2>
+    <p class="sub">Mejoras permanentes. Se compran con polvo estelar.</p>
+    <p class="dust big">✦ <b id="hangarDust">0</b></p>
+    <div id="hangarList" class="list"></div>
+    <button class="btn" data-act="menu">VOLVER</button>
+  </section>
+
+  <!-- HELP -->
+  <section id="help" class="overlay panel-bg hidden">
+    <h2>CÓMO JUGAR</h2>
+    <div class="help-text">
+      <p><b>Mover:</b> arrastra el dedo (móvil), mueve el ratón o usa WASD / flechas (PC). Tu nave dispara sola.</p>
+      <p><b>Explorar:</b> cada piso es un laberinto de <b>salas</b> unidas por <b>portales</b>. Despeja una sala para abrirlos y vuela dentro de uno para saltar: su color e icono indican a dónde lleva. El minimapa (arriba a la derecha) muestra lo que has descubierto.</p>
+      <p><b>Cada sala es distinta:</b> nidos, baterías de artillería, campos de minas, lluvias de asteroides, emboscadas… y <b>rarezas</b> como el altar de sangre, la forja, la ruleta, el pecio, el arsenal o la veta de cristal. El <b>minijefe ✪</b> de cada piso suelta una <b>mejora épica</b> a elegir.</p>
+      <p><b>Salas especiales:</b> ☀ reliquia (con llave ⚷ desde el piso 2), ◆ mercader, ✚ astillero, ? anomalía, ☠ desafío con cofre y ♛ guardián. Hay una <b>sala secreta</b> por piso: empuja las grietas de la pared.</p>
+      <p><b>Niveles:</b> destruir enemigos da experiencia. Cada nivel eliges <b>1 mejora</b>; algunas se combinan en <b>fusiones</b>. En los niveles 6 y 16 tu nave <b>evoluciona</b> y cambia de aspecto.</p>
+      <p><b>Reliquias:</b> objetos únicos que solo se consiguen explorando. Se muestran abajo a la izquierda.</p>
+      <p><b>Guardián:</b> derrótalo y entra en la grieta para bajar al siguiente piso. Son 10 pisos en 5 zonas.</p>
+      <p><b>Permadeath:</b> si caes pierdes la partida, pero ganas <b>polvo estelar ✦</b> para el hangar.</p>
+    </div>
+    <button class="btn" data-act="menu">VOLVER</button>
+  </section>
+
+  <!-- UPGRADE -->
+  <section id="upgrade" class="overlay dim hidden">
+    <h2 id="upTitle">NIVEL 2</h2>
+    <p class="sub" id="upSub">Elige una mejora</p>
+    <div id="cards" class="cards"></div>
+    <button class="btn small ghost" id="btnReroll" data-act="reroll">CAMBIAR (0)</button>
+  </section>
+
+  <!-- SHOP -->
+  <section id="shop" class="overlay dim hidden">
+    <h2>MERCADER</h2>
+    <p class="sub">Tienes <b class="cry" id="shopCry">0</b> cristales</p>
+    <div id="shopList" class="list"></div>
+    <button class="btn primary" data-act="shopDone">SALIR</button>
+  </section>
+
+  <!-- EVENTO -->
+  <section id="event" class="overlay dim hidden">
+    <div class="ev-ico">?</div>
+    <h2 id="evTitle">ANOMALÍA</h2>
+    <p class="ev-text" id="evText"></p>
+    <div id="evBtns" class="ev-btns"></div>
+  </section>
+
+  <!-- PAUSE -->
+  <section id="pause" class="overlay dim hidden">
+    <h2>PAUSA</h2>
+    <p class="sub" id="pauseInfo"></p>
+    <div id="pauseMap"></div>
+    <div id="pauseBuild" class="build"></div>
+    <button class="btn primary" data-act="resume">CONTINUAR</button>
+    <button class="btn" data-act="mute" id="btnMutePause">SONIDO: SÍ</button>
+    <button class="btn ghost" data-act="quit">ABANDONAR</button>
+  </section>
+
+  <!-- GAME OVER / WIN -->
+  <section id="over" class="overlay dim hidden">
+    <h2 id="overTitle">NAVE DESTRUIDA</h2>
+    <div class="stats" id="overStats"></div>
+    <p class="dust big">+ ✦ <b id="overDust">0</b></p>
+    <button class="btn primary" data-act="play">NUEVA PARTIDA</button>
+    <button class="btn" data-act="hangar">HANGAR</button>
+    <button class="btn ghost" data-act="menu">MENÚ</button>
+  </section>
+
+  <div id="rotate" class="hidden">Gira el dispositivo a vertical</div>
+</div>
+<script src="js/core.js"></script>
+<script src="js/data.js"></script>
+<script src="js/floor.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
